@@ -1,0 +1,35 @@
+@model IEnumerable<AiClientManager.Models.Client>
+
+<h2>Clients</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Add Client</a>
+</p>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Company</th>
+            <th>Email</th>
+            <th>Priority</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var client in Model)
+{
+        <tr>
+            <td>@client.Name</td>
+            <td>@client.Company</td>
+            <td>@client.Email</td>
+            <td>@client.Priority</td>
+            <td>
+                <a asp-action="Details" asp-route-id="@client.Id">Details</a> |
+                <a asp-action="Edit" asp-route-id="@client.Id">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@client.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
