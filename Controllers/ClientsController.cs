@@ -14,12 +14,15 @@ namespace AiClientManager.Controllers
         }
 
         // GET: /Clients
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? searchTerm, string? priority)
         {
-            var clients = await _mongoService.GetAsync();
+            var clients = await _mongoService.SearchAsync(searchTerm, priority);
+
+            ViewBag.SearchTerm = searchTerm;
+            ViewBag.Priority = priority;
+
             return View(clients);
         }
-
         // GET: /Clients/Details/5
         public async Task<IActionResult> Details(string id)
         {

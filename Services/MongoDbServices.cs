@@ -33,5 +33,29 @@ namespace AiClientManager.Services
 
         public async Task DeleteAsync(string id) =>
             await _clients.DeleteOneAsync(c => c.Id == id);
+
+        public async Task<List<Client>> SearchAsync(string? searchTerm, string? priority)
+        {
+            var filterBuilder = Builders<Client>.Filter;
+            var filter = filterBuilder.Empty;
+
+            if (!string.IsNullOrWhiteSpace(searchTerm))
+            {
+                filter &= filterBuilder.Or(
+                    filterBuilder.Regex(c => c.Name, new MongoDB.Bson.BsonRegularExpression(searchTerm, "i")),
+                    filterBuilder.Regex(c => c.Company, new MongoDB.Bson.BsonRegularExpression(searchTerm, "i")),
+                    filterBuilder.Regex(c => c.Notes, new MongoDB.Bson.BsonRegularExpression(searchTerm, "i"))
+                );
+            }
+
+            if (!string.IsNullOrWhiteSpace(priority))
+            {
+                filter &= filterBuilder.Eq(c => c.Priority, priority);
+            }
+
+            return await _clients.Find(filter).ToListAsync();
+        }
+
     }
+    
 }

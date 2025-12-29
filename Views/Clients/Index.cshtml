@@ -5,6 +5,25 @@
 <p>
     <a asp-action="Create" class="btn btn-primary">Add Client</a>
 </p>
+<form method="get" asp-action="Index" class="row g-2 mb-3">
+    <div class="col-md-4">
+        <input type="text" name="searchTerm" value="@ViewBag.SearchTerm"
+               class="form-control" placeholder="Search by name, company, notes" />
+    </div>
+
+    <div class="col-md-3">
+        <select name="priority" class="form-control">
+            <option value="">All Priorities</option>
+            <option value="High" selected="@(ViewBag.Priority == "High")">High</option>
+            <option value="Medium" selected="@(ViewBag.Priority == "Medium")">Medium</option>
+            <option value="Low" selected="@(ViewBag.Priority == "Low")">Low</option>
+        </select>
+    </div>
+
+    <div class="col-md-2">
+        <button type="submit" class="btn btn-primary w-100">Search</button>
+    </div>
+</form>
 
 <table class="table table-bordered">
     <thead>
