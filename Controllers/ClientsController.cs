@@ -8,10 +8,7 @@ namespace AiClientManager.Controllers
     {
         private readonly MongoDbService _mongoService;
 
-        public ClientsController(MongoDbService mongoService)
-        {
-            _mongoService = mongoService;
-        }
+        
 
         // GET: /Clients
         public async Task<IActionResult> Index(string? searchTerm, string? priority)
@@ -46,6 +43,19 @@ namespace AiClientManager.Controllers
         {
             if (!ModelState.IsValid)
                 return View(client);
+
+            var inputText = string.IsNullOrWhiteSpace(client.Notes)
+                ? client.CV ?? ""
+                : client.Notes;
+
+            if (!string.IsNullOrWhiteSpace(inputText))
+            {
+                var analysis = await _openAiService.AnalyzeClientAsync(inputText);
+
+                client.Priority = analysis.priority;
+                client.Summary = analysis.summary;
+                client.Keywords = analysis.keywords;
+            }
 
             await _mongoService.CreateAsync(client);
             return RedirectToAction(nameof(Index));
@@ -92,5 +102,13 @@ namespace AiClientManager.Controllers
             await _mongoService.DeleteAsync(id);
             return RedirectToAction(nameof(Index));
         }
+        private readonly OpenAiService _openAiService;
+
+        public ClientsController(MongoDbService mongoService, OpenAiService openAiService)
+        {
+            _mongoService = mongoService;
+            _openAiService = openAiService;
+        }
+
     }
 }

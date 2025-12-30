@@ -7,5 +7,8 @@
 <p><strong>Company:</strong> @Model.Company</p>
 <p><strong>Notes:</strong> @Model.Notes</p>
 <p><strong>Priority:</strong> @Model.Priority</p>
+<p><strong>AI Summary:</strong> @Model.Summary</p>
+<p><strong>Keywords:</strong> @string.Join(", ", Model.Keywords)</p>
+
 
 <a asp-action="Index" class="btn btn-secondary">Back</a>
