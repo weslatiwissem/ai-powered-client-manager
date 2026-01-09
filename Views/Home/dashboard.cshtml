@@ -1,0 +1,375 @@
+﻿@model DashboardViewModel
+
+@{
+    ViewData["Title"] = "Dashboard - Analytics";
+}
+
+<div class="dashboard-container">
+    <div class="dashboard-header mb-4">
+        <h1 class="display-5 fw-bold">Client Analytics Dashboard</h1>
+        <p class="text-muted">Comprehensive insights into your client portfolio</p>
+    </div>
+
+    <!-- Summary Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-icon bg-primary">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-people-fill" viewBox="0 0 16 16">
+                        <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6m-5.784 6A2.24 2.24 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.3 6.3 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1zM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5" />
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number">@Model.TotalClients</h3>
+                    <p class="stat-label">Total Clients</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-icon bg-success">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-star-fill" viewBox="0 0 16 16">
+                        <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z" />
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number">@Model.HighPriorityClients</h3>
+                    <p class="stat-label">High Priority</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-icon bg-warning">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-clock-fill" viewBox="0 0 16 16">
+                        <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8 3.5a.5.5 0 0 0-1 0V9a.5.5 0 0 0 .252.434l3.5 2a.5.5 0 0 0 .496-.868L8 8.71z" />
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number">@Model.MediumPriorityClients</h3>
+                    <p class="stat-label">Medium Priority</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-3">
+            <div class="stat-card">
+                <div class="stat-icon bg-info">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-arrow-down-circle-fill" viewBox="0 0 16 16">
+                        <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M8.5 4.5a.5.5 0 0 0-1 0v5.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293z" />
+                    </svg>
+                </div>
+                <div class="stat-content">
+                    <h3 class="stat-number">@Model.LowPriorityClients</h3>
+                    <p class="stat-label">Low Priority</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="chart-card">
+                <h5 class="card-title">Priority Distribution</h5>
+                <canvas id="priorityChart"></canvas>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="chart-card">
+                <h5 class="card-title">Client Status Overview</h5>
+                <canvas id="statusChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity and Top Clients -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+            <div class="table-card">
+                <h5 class="card-title mb-3">Recent Clients</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Priority</th>
+                                <th>Added Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var client in Model.RecentClients)
+                            {
+                                <tr>
+                                    <td>
+                                        <a href="@Url.Action("Details", "Client", new { id = client.Id })" class="text-decoration-none">
+                                            @client.Name
+                                        </a>
+                                    </td>
+                                    <td>@client.Email</td>
+                                    <td>@client.Phone</td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(client.AiPriority))
+                                        {
+                                            <span class="badge @GetPriorityBadgeClass(client.AiPriority)">
+                                                @client.AiPriority
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-secondary">N/A</span>
+                                        }
+                                    </td>
+                                    <td>@client.CreatedAt.ToString("MMM dd, yyyy")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="table-card">
+                <h5 class="card-title mb-3">Top Priority Clients</h5>
+                <div class="list-group list-group-flush">
+                    @foreach (var client in Model.TopPriorityClients)
+                    {
+                        <a href="@Url.Action("Details", "Client", new { id = client.Id })" class="list-group-item list-group-item-action">
+                            <div class="d-flex w-100 justify-content-between align-items-center">
+                                <h6 class="mb-1">@client.Name</h6>
+                                <span class="badge @GetPriorityBadgeClass(client.AiPriority)">
+                                    @client.AiPriority
+                                </span>
+                            </div>
+                            <p class="mb-1 small text-muted">@client.Email</p>
+                            @if (!string.IsNullOrEmpty(client.AiSummary))
+                            {
+                                <p class="mb-0 small text-truncate">@client.AiSummary</p>
+                            }
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Insights Summary -->
+    <div class="row g-4">
+        <div class="col-12">
+            <div class="insights-card">
+                <h5 class="card-title mb-3">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-lightbulb-fill me-2" viewBox="0 0 16 16">
+                        <path d="M2 6a6 6 0 1 1 10.174 4.31c-.203.196-.359.4-.453.619l-.762 1.769A.5.5 0 0 1 10.5 13h-5a.5.5 0 0 1-.46-.302l-.761-1.77a2 2 0 0 0-.453-.618A5.98 5.98 0 0 1 2 6m3 8.5a.5.5 0 0 1 .5-.5h5a.5.5 0 0 1 0 1l-.224.447a1 1 0 0 1-.894.553H6.618a1 1 0 0 1-.894-.553L5.5 15a.5.5 0 0 1-.5-.5" />
+                    </svg>
+                    AI-Generated Insights
+                </h5>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="insight-box">
+                            <h6>Engagement Rate</h6>
+                            <p class="mb-0">@Model.ClientsWithAnalysis out of @Model.TotalClients clients have AI-analyzed profiles</p>
+                            <div class="progress mt-2" style="height: 6px;">
+                                <div class="progress-bar bg-success" role="progressbar" style="width: @Model.AnalysisPercentage%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="insight-box">
+                            <h6>Action Required</h6>
+                            <p class="mb-0">@Model.HighPriorityClients clients need immediate attention</p>
+                            <a href="@Url.Action("Index", "Client", new { priority = "High" })" class="btn btn-sm btn-outline-primary mt-2">View List</a>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="insight-box">
+                            <h6>Recent Activity</h6>
+                            <p class="mb-0">@Model.ClientsAddedThisMonth new clients added this month</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@functions {
+    string GetPriorityBadgeClass(string priority)
+    {
+        return priority?.ToLower() switch
+        {
+            "high" => "bg-danger",
+            "medium" => "bg-warning text-dark",
+            "low" => "bg-info",
+            _ => "bg-secondary"
+        };
+    }
+}
+
+@section Scripts{
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Priority Distribution Chart
+        const priorityCtx = document.getElementById('priorityChart').getContext('2d');
+        new Chart(priorityCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['High Priority', 'Medium Priority', 'Low Priority'],
+                datasets: [{
+                    data: [@Model.HighPriorityClients, @Model.MediumPriorityClients, @Model.LowPriorityClients],
+                    backgroundColor: ['#dc3545', '#ffc107', '#0dcaf0'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                    }
+                }
+            }
+        });
+
+        // Status Overview Chart
+        const statusCtx = document.getElementById('statusChart').getContext('2d');
+        new Chart(statusCtx, {
+            type: 'bar',
+            data: {
+                labels: ['With Analysis', 'Without Analysis'],
+                datasets: [{
+                    label: 'Clients',
+                    data: [@Model.ClientsWithAnalysis, @(Model.TotalClients - Model.ClientsWithAnalysis)],
+                    backgroundColor: ['#198754', '#6c757d'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            precision: 0
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+    </script>
+}
+
+<style>
+    .dashboard-container {
+        padding: 20px 0;
+    }
+
+    .dashboard-header {
+        margin-bottom: 30px;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 100%;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        }
+
+    .stat-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+    }
+
+    .stat-content {
+        flex: 1;
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+        color: #212529;
+    }
+
+    .stat-label {
+        font-size: 0.875rem;
+        color: #6c757d;
+        margin: 0;
+    }
+
+    .chart-card,
+    .table-card,
+    .insights-card {
+        background: white;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        height: 100%;
+    }
+
+    .card-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #212529;
+        margin-bottom: 20px;
+    }
+
+    .insight-box {
+        padding: 16px;
+        background: #f8f9fa;
+        border-radius: 8px;
+        height: 100%;
+    }
+
+        .insight-box h6 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 8px;
+        }
+
+        .insight-box p {
+            font-size: 0.875rem;
+            color: #6c757d;
+        }
+
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+
+    .list-group-item {
+        border-left: none;
+        border-right: none;
+    }
+
+        .list-group-item:first-child {
+            border-top: none;
+        }
+</style>

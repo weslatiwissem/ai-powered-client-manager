@@ -1,0 +1,273 @@
+﻿@{
+    ViewData["Title"] = "Calendar";
+}
+
+<div class="page-header">
+    <h1 class="page-title">Task Calendar</h1>
+    <p class="page-description">View all tasks by their due dates</p>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="card" style="padding: 1.5rem;">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 style="font-weight: 600; margin: 0;">Calendar View</h5>
+                <div class="legend d-flex gap-3">
+                    <span class="legend-item">
+                        <span class="legend-color" style="background: #ef4444;"></span>
+                        High Priority
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-color" style="background: #f59e0b;"></span>
+                        Medium Priority
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-color" style="background: #3b82f6;"></span>
+                        Low Priority
+                    </span>
+                    <span class="legend-item">
+                        <span class="legend-color" style="background: #10b981;"></span>
+                        Completed
+                    </span>
+                </div>
+            </div>
+            <div id="calendar"></div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css' rel='stylesheet' />
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', async function() {
+            const calendarEl = document.getElementById('calendar');
+
+            // Fetch events from server
+            const response = await fetch('@Url.Action("GetEvents")');
+            const events = await response.json();
+
+            const calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,listWeek'
+                },
+                events: events,
+                eventClick: function(info) {
+                    info.jsEvent.preventDefault();
+                    showEventDetails(info.event);
+                },
+                eventMouseEnter: function(info) {
+                    // Create tooltip
+                    const tooltip = document.createElement('div');
+                    tooltip.className = 'calendar-tooltip';
+                    tooltip.innerHTML = `
+                        <strong>${info.event.title}</strong><br>
+                        ${info.event.extendedProps.description || 'No description'}<br>
+                        <span style="color: #64748b; font-size: 0.875rem;">
+                            Client: ${info.event.extendedProps.client || 'N/A'}<br>
+                            Status: ${info.event.extendedProps.status}<br>
+                            Assigned: ${info.event.extendedProps.assignedTo || 'Unassigned'}
+                        </span>
+                    `;
+
+                    document.body.appendChild(tooltip);
+
+                    const rect = info.el.getBoundingClientRect();
+                    tooltip.style.left = rect.left + 'px';
+                    tooltip.style.top = (rect.bottom + 5) + 'px';
+
+                    info.el.tooltip = tooltip;
+                },
+                eventMouseLeave: function(info) {
+                    if (info.el.tooltip) {
+                        info.el.tooltip.remove();
+                        info.el.tooltip = null;
+                    }
+                },
+                height: 'auto',
+                eventDisplay: 'block'
+            });
+
+            calendar.render();
+
+            function showEventDetails(event) {
+                const modal = `
+                    <div class="modal-backdrop" onclick="this.remove()"></div>
+                    <div class="event-modal">
+                        <div class="modal-header">
+                            <h5>${event.title}</h5>
+                            <button onclick="this.closest('.event-modal').remove(); document.querySelector('.modal-backdrop').remove()">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="modal-body">
+                            <p><strong>Description:</strong><br>${event.extendedProps.description || 'No description'}</p>
+                            <p><strong>Client:</strong> ${event.extendedProps.client || 'N/A'}</p>
+                            <p><strong>Due Date:</strong> ${event.start.toLocaleDateString()}</p>
+                            <p><strong>Status:</strong> <span class="badge badge-${event.extendedProps.status.toLowerCase().replace(' ', '-')}">${event.extendedProps.status}</span></p>
+                            <p><strong>Priority:</strong> <span class="badge badge-${event.extendedProps.priority.toLowerCase()}">${event.extendedProps.priority}</span></p>
+                            <p><strong>Assigned To:</strong> ${event.extendedProps.assignedTo || 'Unassigned'}</p>
+                        </div>
+                        <div class="modal-footer">
+                            <a href="/Tasks" class="btn btn-primary">Go to Tasks</a>
+                        </div>
+                    </div>
+                `;
+                document.body.insertAdjacentHTML('beforeend', modal);
+            }
+        });
+    </script>
+}
+
+<style>
+    #calendar {
+        max-width: 100%;
+        margin: 0 auto;
+    }
+
+    .legend {
+        display: flex;
+        gap: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    .legend-color {
+        width: 16px;
+        height: 16px;
+        border-radius: 3px;
+        display: inline-block;
+    }
+
+    .fc-event {
+        cursor: pointer;
+    }
+
+    .calendar-tooltip {
+        position: fixed;
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.5rem;
+        padding: 0.75rem;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        z-index: 9999;
+        max-width: 300px;
+        pointer-events: none;
+    }
+
+    .modal-backdrop {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.5);
+        z-index: 1000;
+    }
+
+    .event-modal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        border-radius: 0.75rem;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        z-index: 1001;
+        width: 90%;
+        max-width: 500px;
+    }
+
+    .modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5rem;
+        border-bottom: 1px solid #e2e8f0;
+    }
+
+        .modal-header h5 {
+            margin: 0;
+            font-weight: 600;
+        }
+
+        .modal-header button {
+            background: none;
+            border: none;
+            font-size: 1.25rem;
+            color: #64748b;
+            cursor: pointer;
+            padding: 0.25rem;
+        }
+
+            .modal-header button:hover {
+                color: #1e293b;
+            }
+
+    .modal-body {
+        padding: 1.5rem;
+    }
+
+        .modal-body p {
+            margin-bottom: 1rem;
+        }
+
+            .modal-body p:last-child {
+                margin-bottom: 0;
+            }
+
+    .modal-footer {
+        padding: 1rem 1.5rem;
+        border-top: 1px solid #e2e8f0;
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .badge-pending {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .badge-in-progress {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .badge-completed {
+        background: #d1fae5;
+        color: #065f46;
+    }
+
+    .badge-high {
+        background: #fee2e2;
+        color: #991b1b;
+    }
+
+    .badge-medium {
+        background: #fef3c7;
+        color: #92400e;
+    }
+
+    .badge-low {
+        background: #dbeafe;
+        color: #1e40af;
+    }
+
+    .badge {
+        display: inline-block;
+        padding: 0.25rem 0.75rem;
+        border-radius: 0.375rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+    }
+</style>
