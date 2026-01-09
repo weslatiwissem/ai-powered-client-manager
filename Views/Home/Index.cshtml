@@ -1,124 +1,212 @@
-﻿
-@{
-    ViewData["Title"] = "Home - AI-Powered Clients Manager";
+﻿@{
+    ViewData["Title"] = "Welcome to AI Client Manager";
 }
 
-<div class="home-hero">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-lg-6">
-                <h1 class="display-4 fw-bold mb-4">AI-Powered Clients Manager</h1>
-                <p class="lead mb-4">Centralize your Clients information and leverage artificial intelligence to identify high-value opportunities, prioritize relationships, and make data-driven decisions.</p>
-                <div class="d-flex gap-3">
-                    <a href="@Url.Action("Index", "Clients")" class="btn btn-primary btn-lg">Get Started</a>
-                    <a href="@Url.Action("Dashboard", "Home")" class="btn btn-outline-primary btn-lg">View Dashboard</a>
-                </div>
-            </div>
-            <div class="col-lg-6 text-center">
-                <img src="~/images/hero-illustration.svg" alt="CRM Illustration" class="img-fluid" style="max-height: 400px;" onerror="this.style.display='none'">
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="features-section py-5">
-    <div class="container">
-        <div class="text-center mb-5">
-            <h2 class="display-5 fw-bold">Why Choose Our System?</h2>
-            <p class="text-muted">Powerful features designed for modern Clients management</p>
-        </div>
-
-        <div class="row g-4">
-            <div class="col-md-4">
-                <div class="feature-card text-center p-4">
-                    <div class="feature-icon mb-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-database-fill-check text-primary" viewBox="0 0 16 16">
-                            <path d="M12.5 16a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7m1.679-4.493-1.335 2.226a.75.75 0 0 1-1.174.144l-.774-.773a.5.5 0 0 1 .708-.708l.547.548 1.17-1.951a.5.5 0 1 1 .858.514M8 1c-1.573 0-3.022.289-4.096.777C2.875 2.245 2 2.993 2 4s.875 1.755 1.904 2.223C4.978 6.711 6.427 7 8 7s3.022-.289 4.096-.777C13.125 5.755 14 5.007 14 4s-.875-1.755-1.904-2.223C11.022 1.289 9.573 1 8 1" />
-                            <path d="M2 7v-.839c.457.432 1.004.751 1.49.972C4.722 7.693 6.318 8 8 8s3.278-.307 4.51-.867c.486-.22 1.033-.54 1.49-.972V7c0 .424-.155.802-.411 1.133a4.51 4.51 0 0 0-4.815 1.843A12 12 0 0 1 8 10c-1.573 0-3.022-.289-4.096-.777C2.875 8.755 2 8.007 2 7m6.257 3.998L8 11c-1.682 0-3.278-.307-4.51-.867-.486-.22-1.033-.54-1.49-.972V10c0 1.007.875 1.755 1.904 2.223C4.978 12.711 6.427 13 8 13h.027a4.55 4.55 0 0 1 .23-2.002m-.002 3L8 14c-1.682 0-3.278-.307-4.51-.867-.486-.22-1.033-.54-1.49-.972V13c0 1.007.875 1.755 1.904 2.223C4.978 15.711 6.427 16 8 16c.536 0 1.058-.034 1.555-.097a4.5 4.5 0 0 1-1.3-1.905" />
-                        </svg>
-                    </div>
-                    <h4 class="mb-3">Centralized Database</h4>
-                    <p class="text-muted">Store all Clients information securely in MongoDB with fast retrieval and powerful search capabilities.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="feature-card text-center p-4">
-                    <div class="feature-icon mb-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-stars text-primary" viewBox="0 0 16 16">
-                            <path d="M7.657 6.247c.11-.33.576-.33.686 0l.645 1.937a2.89 2.89 0 0 0 1.829 1.828l1.936.645c.33.11.33.576 0 .686l-1.937.645a2.89 2.89 0 0 0-1.828 1.829l-.645 1.936a.361.361 0 0 1-.686 0l-.645-1.937a2.89 2.89 0 0 0-1.828-1.828l-1.937-.645a.361.361 0 0 1 0-.686l1.937-.645a2.89 2.89 0 0 0 1.828-1.828zM3.794 1.148a.217.217 0 0 1 .412 0l.387 1.162c.173.518.579.924 1.097 1.097l1.162.387a.217.217 0 0 1 0 .412l-1.162.387A1.73 1.73 0 0 0 4.593 5.69l-.387 1.162a.217.217 0 0 1-.412 0L3.407 5.69A1.73 1.73 0 0 0 2.31 4.593l-1.162-.387a.217.217 0 0 1 0-.412l1.162-.387A1.73 1.73 0 0 0 3.407 2.31zM10.863.099a.145.145 0 0 1 .274 0l.258.774c.115.346.386.617.732.732l.774.258a.145.145 0 0 1 0 .274l-.774.258a1.16 1.16 0 0 0-.732.732l-.258.774a.145.145 0 0 1-.274 0l-.258-.774a1.16 1.16 0 0 0-.732-.732L9.1 2.137a.145.145 0 0 1 0-.274l.774-.258c.346-.115.617-.386.732-.732z" />
-                        </svg>
-                    </div>
-                    <h4 class="mb-3">AI-Powered Analysis</h4>
-                    <p class="text-muted">Automatically analyze Clients notes and CVs to generate insights, summaries, and priority recommendations.</p>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div class="feature-card text-center p-4">
-                    <div class="feature-icon mb-3">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" fill="currentColor" class="bi bi-graph-up-arrow text-primary" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd" d="M0 0h1v15h15v1H0zm10 3.5a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v4a.5.5 0 0 1-1 0V4.9l-3.613 4.417a.5.5 0 0 1-.74.037L7.06 6.767l-3.656 5.027a.5.5 0 0 1-.808-.588l4-5.5a.5.5 0 0 1 .758-.06l2.609 2.61L13.445 4H10.5a.5.5 0 0 1-.5-.5" />
-                        </svg>
-                    </div>
-                    <h4 class="mb-3">Smart Prioritization</h4>
-                    <p class="text-muted">Identify high-value Clients and urgent opportunities with AI-driven priority scoring and actionable insights.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-<div class="cta-section py-5 bg-light">
-    <div class="container">
-        <div class="row">
-            <div class="col-lg-8 mx-auto text-center">
-                <h2 class="display-5 fw-bold mb-4">Ready to Transform Your Clients Management?</h2>
-                <p class="lead mb-4">Start managing your Clients more efficiently with the power of AI at your fingertips.</p>
-                <a href="@Url.Action("Index", "Clients")" class="btn btn-primary btn-lg">Manage Clients Now</a>
-            </div>
-        </div>
-    </div>
-</div>
-
 <style>
-    .home-hero {
-        background: linear-gradient(135deg, #667eea 50%,#764ba2 50%);
-        color: white;
-        padding: 80px 0;
-        margin-bottom: 50px;
+    .landing-page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 2rem;
     }
 
-        .home-hero h1 {
-            color: white;
-        }
+    .landing-container {
+        max-width: 1200px;
+        width: 100%;
+    }
 
-        .home-hero .lead {
-            color: rgba(255, 255, 255, 0.9);
-        }
+    .landing-content {
+        text-align: center;
+        color: white;
+    }
 
-    .features-section {
-        padding: 60px 0;
+    .landing-title {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .landing-subtitle {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+        opacity: 0.95;
+    }
+
+    .landing-description {
+        font-size: 1.1rem;
+        margin-bottom: 3rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .landing-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .landing-btn {
+        padding: 1rem 2.5rem;
+        font-size: 1.1rem;
+        font-weight: 600;
+        border-radius: 0.75rem;
+        text-decoration: none;
+        transition: all 0.3s;
+        display: inline-block;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .landing-btn-primary {
+        background: white;
+        color: #667eea;
+    }
+
+    .landing-btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        color: #667eea;
+    }
+
+    .landing-btn-secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+    }
+
+    .landing-btn-secondary:hover {
+        background: white;
+        color: #667eea;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 2rem;
+        margin-top: 4rem;
     }
 
     .feature-card {
-        background: #fff;
-        border-radius: 12px;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-        height: 100%;
+        background: rgba(255,255,255,0.1);
+        backdrop-filter: blur(10px);
+        border-radius: 1rem;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.3s;
     }
 
-        .feature-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.12);
-        }
+    .feature-card:hover {
+        transform: translateY(-5px);
+        background: rgba(255,255,255,0.15);
+    }
 
     .feature-icon {
-        display: inline-block;
+        font-size: 3rem;
+        margin-bottom: 1rem;
     }
 
-    .cta-section {
-        border-top: 1px solid #dee2e6;
+    .feature-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+    }
+
+    .feature-description {
+        opacity: 0.9;
+        font-size: 0.95rem;
+    }
+
+    @@media (max-width: 768px) {
+        .landing-title {
+            font-size: 2.5rem;
+        }
+        
+        .landing-subtitle {
+            font-size: 1.2rem;
+        }
+        
+        .landing-buttons {
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .landing-btn {
+            width: 100%;
+            max-width: 300px;
+        }
     }
 </style>
+
+<div class="landing-page">
+    <div class="landing-container">
+        <div class="landing-content">
+            <h1 class="landing-title">
+                <i class="fas fa-brain"></i> AI Client Manager
+            </h1>
+            <h2 class="landing-subtitle">
+                Smart Client Management Powered by AI
+            </h2>
+            <p class="landing-description">
+                Streamline your client relationships with intelligent insights, automated priority scoring, and comprehensive analytics. Get started today and transform how you manage your clients.
+            </p>
+            
+            <div class="landing-buttons">
+                <a asp-controller="Account" asp-action="Register" class="landing-btn landing-btn-primary">
+                    <i class="fas fa-user-plus"></i> Get Started Free
+                </a>
+                <a asp-controller="Account" asp-action="Login" class="landing-btn landing-btn-secondary">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </a>
+            </div>
+
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3 class="feature-title">AI-Powered Insights</h3>
+                    <p class="feature-description">
+                        Automatically analyze client data and get intelligent priority recommendations
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="feature-title">Advanced Analytics</h3>
+                    <p class="feature-description">
+                        Comprehensive dashboards and reports to track your client portfolio
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3 class="feature-title">Task Management</h3>
+                    <p class="feature-description">
+                        Organize and prioritize your work with integrated task tracking
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    <h3 class="feature-title">Secure & Private</h3>
+                    <p class="feature-description">
+                        Your data is encrypted and protected with enterprise-grade security
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

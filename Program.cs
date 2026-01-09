@@ -1,4 +1,5 @@
 using AiClientManager.Services;
+using Microsoft.AspNetCore.Authentication.Cookies;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -7,6 +8,16 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddSingleton<MongoDbService>();
 builder.Services.AddSingleton<OpenAiService>();
 
+// Add Authentication
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.LoginPath = "/Account/Login";
+        options.LogoutPath = "/Account/Logout";
+        options.AccessDeniedPath = "/Account/Login";
+        options.ExpireTimeSpan = TimeSpan.FromDays(7);
+        options.SlidingExpiration = true;
+    });
 
 var app = builder.Build();
 
@@ -22,6 +33,8 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+// Add Authentication & Authorization middleware (ORDER MATTERS!)
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(

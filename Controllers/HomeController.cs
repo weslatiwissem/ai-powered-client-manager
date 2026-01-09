@@ -1,5 +1,6 @@
 ﻿using AiClientManager.Models;
 using AiClientManager.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace AiClientManager.Controllers
@@ -13,11 +14,19 @@ namespace AiClientManager.Controllers
             _mongoDbService = mongoDbService;
         }
 
+        // Public landing page (no authentication required)
         public IActionResult Index()
         {
+            // If user is already logged in, redirect to dashboard
+            if (User.Identity?.IsAuthenticated ?? false)
+            {
+                return RedirectToAction("Dashboard");
+            }
             return View();
         }
 
+        // Protected dashboard (requires authentication)
+        [Authorize]
         public async Task<IActionResult> Dashboard()
         {
             var clients = await _mongoDbService.GetClientsAsync();

@@ -98,6 +98,72 @@
                 text-align: center;
             }
 
+        /* User Profile Section in Sidebar */
+        .sidebar-footer {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+            background: white;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+            .user-profile:hover {
+                background: var(--light);
+            }
+
+        .user-profile-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .user-profile-info {
+            flex: 1;
+        }
+
+            .user-profile-info .name {
+                font-weight: 600;
+                color: var(--dark);
+                font-size: 0.9rem;
+            }
+
+            .user-profile-info .email {
+                font-size: 0.75rem;
+                color: var(--secondary);
+            }
+
+        .logout-btn {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            padding: 0.25rem;
+            transition: all 0.2s;
+        }
+
+            .logout-btn:hover {
+                color: #dc2626;
+            }
+
         /* Main Content */
         .main-content {
             margin-left: 260px;
@@ -287,71 +353,103 @@
             color: #1e40af;
         }
 
-       
+        /* Full-width layout for login/register pages */
+        .full-width-layout {
+            margin-left: 0;
+        }
     </style>
 </head>
 <body>
-    <aside class="sidebar">
-        <div class="logo">
-            <h2><i class="fas fa-brain"></i> AI Manager</h2>
-        </div>
-        <ul class="nav-menu">
-            <li class="nav-item">
-                <a href="@Url.Action("Dashboard", "Home")" class="nav-link">
-                    <i class="fas fa-chart-line"></i>
-                    <span>Dashboard</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="@Url.Action("Index", "Clients")" class="nav-link">
-                    <i class="fas fa-users"></i>
-                    <span>Clients</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="@Url.Action("Index", "Analytics")" class="nav-link">
-                    <i class="fas fa-chart-bar"></i>
-                    <span>Analytics</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="@Url.Action("Index", "Reports")" class="nav-link">
-                    <i class="fas fa-file-alt"></i>
-                    <span>Reports</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a href="@Url.Action("Index", "Tasks")" class="nav-link">
-                    <i class="fas fa-tasks"></i>
-                    <span>Tasks</span>
-                </a>
-            </li>
-            <li class="nav-item">
-                <a class="nav-link" asp-controller="Calendar" asp-action="Index">
-                    <i class="fas fa-calendar"></i> Calendar
-                </a>
-            </li>
-           
-           
-        </ul>
-    </aside>
-
-    <div class="main-content">
-        <div class="topbar">
-            <div class="search-box">
-                <i class="fas fa-search"></i>
-                <input type="text" placeholder="Search clients, tasks, reports...">
+    @if (User.Identity?.IsAuthenticated ?? false)
+    {
+        <!-- Sidebar - Only show for authenticated users -->
+        <aside class="sidebar">
+            <div class="logo">
+                <h2><i class="fas fa-brain"></i> AI Manager</h2>
             </div>
-            <div class="user-info">
-                <div class="user-avatar">A</div>
-                <span>Admin</span>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="@Url.Action("Dashboard", "Home")" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="@Url.Action("Index", "Clients")" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        <span>Clients</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="@Url.Action("Index", "Analytics")" class="nav-link">
+                        <i class="fas fa-chart-bar"></i>
+                        <span>Analytics</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="@Url.Action("Index", "Reports")" class="nav-link">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="@Url.Action("Index", "Tasks")" class="nav-link">
+                        <i class="fas fa-tasks"></i>
+                        <span>Tasks</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" asp-controller="Calendar" asp-action="Index">
+                        <i class="fas fa-calendar"></i> Calendar
+                    </a>
+                </li>
+            </ul>
+
+            <!-- User Profile in Sidebar Footer -->
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-profile-avatar">
+                        @(User.Identity.Name?.Substring(0, 1).ToUpper() ?? "A")
+                    </div>
+                    <div class="user-profile-info">
+                        <div class="name">@User.Identity.Name</div>
+                        <div class="email">@User.FindFirst(System.Security.Claims.ClaimTypes.Email)?.Value</div>
+                    </div>
+                    <form method="post" asp-controller="Account" asp-action="Logout" style="display: inline;">
+                        <button type="submit" class="logout-btn" title="Logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-content">
+            <div class="topbar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search clients, tasks, reports...">
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        @(User.Identity.Name?.Substring(0, 1).ToUpper() ?? "A")
+                    </div>
+                    <span>@User.Identity.Name</span>
+                </div>
+            </div>
+
+            <div class="content-wrapper">
+                @RenderBody()
             </div>
         </div>
-
-        <div class="content-wrapper">
+    }
+    else
+    {
+        <!-- Full-width layout for login/register pages -->
+        <div class="main-content full-width-layout">
             @RenderBody()
         </div>
-    </div>
+    }
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>

@@ -9,10 +9,10 @@ namespace AiClientManager.Services
     {
         private readonly IMongoCollection<ClientTask> _tasks;
         private readonly IMongoCollection<Client> _clientsCollection;
+        private readonly IMongoCollection<User> _usersCollection;
 
         public MongoDbService(IConfiguration configuration)
         {
-
             var mongoClient = new MongoClient(
                 configuration["MongoDbSettings:ConnectionString"]);
 
@@ -22,10 +22,40 @@ namespace AiClientManager.Services
             _tasks = database.GetCollection<ClientTask>("Tasks");
             _clientsCollection = database.GetCollection<Client>(
                 configuration["MongoDbSettings:ClientsCollectionName"]);
-
+            _usersCollection = database.GetCollection<User>("Users");
         }
 
-        // 🔹 Get ALL clients (Dashboard)
+        // ========== USER METHODS ==========
+        
+        public async Task<User?> GetUserByEmailAsync(string email)
+        {
+            return await _usersCollection
+                .Find(u => u.Email == email)
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<User?> GetUserByUsernameAsync(string username)
+        {
+            return await _usersCollection
+                .Find(u => u.Username == username)
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task CreateUserAsync(User user)
+        {
+            await _usersCollection.InsertOneAsync(user);
+        }
+
+        public async Task UpdateLastLoginAsync(string userId)
+        {
+            var update = Builders<User>.Update
+                .Set(u => u.LastLoginAt, DateTime.UtcNow);
+            
+            await _usersCollection.UpdateOneAsync(u => u.Id == userId, update);
+        }
+
+        // ========== EXISTING CLIENT METHODS ==========
+
         public async Task<List<Client>> GetClientsAsync()
         {
             return await _clientsCollection
@@ -33,7 +63,6 @@ namespace AiClientManager.Services
                 .ToListAsync();
         }
 
-        // 🔹 Search & Filter
         public async Task<List<Client>> SearchAsync(string? searchTerm, string? priority)
         {
             var filter = Builders<Client>.Filter.Empty;
@@ -55,7 +84,6 @@ namespace AiClientManager.Services
             return await _clientsCollection.Find(filter).ToListAsync();
         }
 
-        // 🔹 Get by ID
         public async Task<Client?> GetAsync(string id)
         {
             return await _clientsCollection
@@ -63,25 +91,23 @@ namespace AiClientManager.Services
                 .FirstOrDefaultAsync();
         }
 
-        // 🔹 Create
         public async Task CreateAsync(Client client)
         {
             await _clientsCollection.InsertOneAsync(client);
         }
 
-        // 🔹 Update
         public async Task UpdateAsync(string id, Client client)
         {
             await _clientsCollection.ReplaceOneAsync(c => c.Id == id, client);
         }
 
-        // 🔹 Delete
         public async Task DeleteAsync(string id)
         {
             await _clientsCollection.DeleteOneAsync(c => c.Id == id);
         }
+
         public async Task<List<ClientTask>> GetTasksAsync()
-    => await _tasks.Find(_ => true).ToListAsync();
+            => await _tasks.Find(_ => true).ToListAsync();
 
         public async Task CreateTaskAsync(ClientTask task)
             => await _tasks.InsertOneAsync(task);
@@ -97,6 +123,5 @@ namespace AiClientManager.Services
 
         public async Task DeleteTaskAsync(string id)
             => await _tasks.DeleteOneAsync(t => t.Id == id);
-
     }
 }
